@@ -1,0 +1,144 @@
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.kpi-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 32px;
+}
+
+.kpi {
+  background: rgba(255,255,255,0.022);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border2);
+  border-radius: 4px; padding: 26px 28px;
+  position: relative; overflow: hidden;
+  transition: all 0.22s ease;
+}
+
+.kpi::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, var(--silver), rgba(200,196,188,0.2), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.34s ease;
+}
+
+.kpi.on::before { transform: scaleX(1); }
+.kpi:hover { border-color: rgba(200,196,188,0.16); transform: translateY(-2px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+.kpi:hover::before { transform: scaleX(1); }
+
+.kpi-label {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px; font-weight: 400;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--text); margin-bottom: 14px;
+}
+
+.kpi-val {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 32px; font-weight: 400;
+  color: var(--text); letter-spacing: -0.5px; line-height: 1;
+}
+
+.kpi-val.silver { color: var(--silver-lt); }
+.kpi-val.green  { color: var(--green); }
+.kpi-val.muted  { color: var(--text); }
+.kpi-val.sm     {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14px; font-weight: 400;
+  margin-top: 6px; color: var(--text);
+}
+
+
+.charts-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; margin-bottom: 16px;
+}
+
+.charts-bottom {
+  display: grid; grid-template-columns: 3fr 2fr;
+  gap: 16px; margin-bottom: 16px;
+}
+
+.chart-card {
+  background: rgba(255,255,255,0.018);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border2);
+  border-radius: 6px; padding: 28px 26px;
+  transition: border-color 0.22s ease;
+  position: relative; overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+
+.chart-card:hover { border-color: rgba(200,196,188,0.18); }
+
+
+.chart-card::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle at top right, rgba(200,196,188,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.chart-card-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.chart-card-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 21px; font-weight: 300;
+  color: var(--text); margin-bottom: 5px;
+}
+
+.chart-card-sub {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 19px; font-weight: 300;
+  color: var(--text); letter-spacing: 0.5px;
+}
+
+.chart-badge {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14px; font-weight: 400;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text);
+  background: var(--silver-dim);
+  border: 1px solid rgba(200,196,188,0.12);
+  padding: 4px 12px; border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.chart-legend {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 18px; font-weight: 300; color: var(--text);
+}
+
+.legend-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+
+.donut-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -62%);
+  text-align: center; pointer-events: none;
+}
+
+.donut-center-val {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 30px; font-weight: 400; color: var(--text); display: block;
+}
+
+.donut-center-lbl {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14px; font-weight: 400;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text); display: block; margin-top: 3px;
+}

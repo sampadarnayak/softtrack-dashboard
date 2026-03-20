@@ -1,0 +1,247 @@
+:root {
+  --bg:           #060c18;
+  --bg2:          #080f1e;
+  --surface:      #0c1526;
+  --surface2:     #111d34;
+  --surface3:     #162340;
+  --border:       rgba(100,140,220,0.10);
+  --border2:      rgba(100,140,220,0.15);
+  --border3:      rgba(100,140,220,0.22);
+
+ 
+  --silver:       #7aabee;
+  --silver-lt:    #a8cbf8;
+  --silver-dk:    #4a7acc;
+  --silver-dim:   rgba(122,171,238,0.09);
+  --silver-glow:  rgba(122,171,238,0.18);
+
+  --text:         #e8eef8;
+  --text2:        #6878a0;
+  --text3:        #3a4560;
+  --white:        #ffffff;
+  --green:        #5ec990;
+  --green-dim:    rgba(111,207,151,0.10);
+  --shadow:       0 4px 32px rgba(0,0,0,0.6);
+  --shadow-lg:    0 16px 64px rgba(0,0,0,0.7);
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Times New Roman', Times, serif;
+  background: var(--bg);
+  color: gainsboro;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,252,245,0.028) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  width: 900px; height: 600px;
+  top: -200px; left: -200px;
+  background: radial-gradient(ellipse, rgba(200,196,188,0.025) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+  animation: bgPulse 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+  0%   { opacity: 0.6; transform: translate(0, 0); }
+  100% { opacity: 1;   transform: translate(120px, 80px); }
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  position: relative; z-index: 1;
+}
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh;
+  z-index: 20;
+}
+
+.sb-top {
+  padding: 20px 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sb-logo {
+  display: flex; align-items: center; gap: 13px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 22px; font-weight: 400;
+  letter-spacing: 3.5px; text-transform: uppercase;
+  color: gainsboro;
+}
+
+.sb-logo-mark {
+  width: 36px; height: 36px; border-radius: 6px;
+  background: var(--silver);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 400; color: #000;
+  font-family: 'Times New Roman', Times, serif;
+  box-shadow: 0 2px 12px var(--silver-glow);
+}
+
+.sb-nav { padding: 14px 10px; flex: 1; }
+
+.sb-section-label {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px; font-weight: 400;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: gainsboro;
+  padding: 0 10px; margin-bottom: 10px; margin-top: 4px;
+}
+
+.sb-nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 12px; border-radius: 4px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 16px; font-weight: 400;
+  letter-spacing: 0.4px;
+  color: gainsboro; cursor: pointer;
+  transition: all 0.18s ease;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+  background: none; width: 100%; text-align: left;
+}
+
+.sb-nav-item:hover {
+  background: var(--surface2);
+  color: gainsboro;
+}
+
+.sb-nav-item.active {
+  background: var(--silver-dim);
+  color: gainsboro;
+  font-weight: 400;
+  border-color: rgba(200,196,188,0.12);
+}
+
+.sb-icon { font-size: 14px; opacity: 0.7; }
+
+.sb-bottom {
+  padding: 12px 10px;
+  border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.sb-btn {
+  width: 100%; padding: 11px 0;
+  border-radius: 4px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14px; font-weight: 400;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s ease;
+  border: 1px solid var(--border2);
+  background: none; color: gainsboro;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+.sb-btn:hover {
+  background: var(--surface2);
+  color: gainsboro;
+  border-color: var(--border3);
+}
+
+.sb-btn.silver {
+  background: var(--silver-lt);
+  color: #000; border-color: transparent;
+  font-weight: 400;
+  box-shadow: 0 2px 16px var(--silver-glow);
+}
+
+.sb-btn.silver:hover {
+  background: var(--silver-lt);
+  box-shadow: 0 4px 24px var(--silver-glow);
+  transform: translateY(-1px);
+}
+
+.main-area {
+  display: flex; flex-direction: column;
+  min-height: 100vh; background: transparent;
+}
+
+.main-topbar {
+  height: 54px;
+  background: rgba(8,14,30,0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+  position: sticky; top: 0; z-index: 10;
+}
+
+.topbar-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 22px; font-weight: 400;
+  color: gainsboro; letter-spacing: 0.3px;
+}
+
+.search-wrap { position: relative; }
+
+.search-ico {
+  position: absolute; left: 14px; top: 43%;
+  transform: translateY(-50%);
+  color: gray; font-size: 24px; pointer-events: none;
+}
+
+.search-input {
+  width: 260px;
+  padding: 11px 18px 11px 42px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 18px; color: gainsboro;
+  outline: none; transition: all 0.25s ease;
+}
+
+.search-input::placeholder { color: gray; }
+
+.search-input:focus {
+  border-color: gainsboro;
+  box-shadow: 0 0 0 3px var(--silver-dim);
+  background: rgba(100,140,220,0.10);
+}
+
+.main-content {
+  padding: 28px 36px; flex: 1;
+  animation: fadeUp 0.45s ease both;
+}
+
+.section-label {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14px; font-weight: 400;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: gainsboro;
+  padding-bottom: 14px; margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rowSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
